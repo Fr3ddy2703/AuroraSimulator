@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Skole\Master\Thesis\AuroraSimulator\main.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\image_io.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\images.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\random.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\auroraAnalysis.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\image_io.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\images.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\random.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\simulation.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\auroraAnalysis.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Skole\Master\Thesis\AuroraSimulator\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{C1EB1930-77D0-343B-A079-53266D6391AB}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{0FFA0596-4711-3860-998B-ADB4FD85D9FC}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

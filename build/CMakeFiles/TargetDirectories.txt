@@ -1,0 +1,3 @@
+C:/Skole/Master/Thesis/AuroraSimulator/build/CMakeFiles/AuroraSimulator.dir
+C:/Skole/Master/Thesis/AuroraSimulator/build/CMakeFiles/ALL_BUILD.dir
+C:/Skole/Master/Thesis/AuroraSimulator/build/CMakeFiles/ZERO_CHECK.dir

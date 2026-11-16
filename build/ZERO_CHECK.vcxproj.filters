@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Skole\Master\Thesis\AuroraSimulator\build\CMakeFiles\558991b9c8289d7836736fa1043d1e56\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{8F936595-582C-3DF8-93A4-9FAA6126293F}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

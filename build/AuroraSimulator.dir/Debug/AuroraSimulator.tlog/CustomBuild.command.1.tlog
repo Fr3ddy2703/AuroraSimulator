@@ -1,0 +1,10 @@
+^C:\SKOLE\MASTER\THESIS\AURORASIMULATOR\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Skole/Master/Thesis/AuroraSimulator -BC:/Skole/Master/Thesis/AuroraSimulator/build --check-stamp-file C:/Skole/Master/Thesis/AuroraSimulator/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
