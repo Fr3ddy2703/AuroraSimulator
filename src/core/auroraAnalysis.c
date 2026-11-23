@@ -66,14 +66,54 @@ int auroraCreateMask(const ImageRGB8* _source, LabelMap* _mask, float _minhue, f
 
         RGBToHSV(_source->pixels[index], _source->pixels[index + 1], _source->pixels[index + 2], &h, &s, &v);
 
-        int isAurora = 
-        h >= _minhue && 
-        h <= _maxhue &&
-        s >= _minSaturation &&
-        v >= _minValue;
+        // int isAurora = 
+        // h >= _minhue && 
+        // h <= _maxhue &&
+        // s >= _minSaturation &&
+        // v >= _minValue;
 
-        _mask->pixels[i] = isAurora ? 65535 : 0;
+        float r = _source->pixels[index];
+        float g = _source->pixels[index + 1];
+        float b = _source->pixels[index + 2];
+
+        int isGreenAurora =
+        h >= 70.0f &&
+        h <= 160.0f &&
+        s >= 0.20f &&
+        v >= 0.12f &&
+        g >= r * 1.15f &&
+        g >= b * 1.10f;
+
+
+        _mask->pixels[i] = isGreenAurora ? 65535 : 0;
     }
 
     return 1;
+}
+
+int intensityThreshold(const ImageRGB8* _source, LabelMap* _mask, uint8_t _threshold)
+{
+    if (_source == NULL || _mask == NULL || _source->pixels == NULL 
+        || _source->width == 0 || _source->height == 0)
+        return 0;
+
+    if(_mask->pixels != NULL)
+        return 0;
+
+    if(!label_map_create(_mask, _source->width, _source->height))
+        return 0;
+
+    size_t pixelCount = _source->width * _source->height;
+
+    for (size_t i = 0; i < pixelCount; i++)
+    {
+        size_t index = i * 3;
+
+        uint8_t green = _source->pixels[index + 1];
+
+        _mask->pixels[i] = green >= _threshold ? 65535 : 0;
+    }
+    
+    return 1;
+    
 }

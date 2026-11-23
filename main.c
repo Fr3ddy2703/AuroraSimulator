@@ -204,10 +204,11 @@ int main(void)
 {
     ImageRGB8 image = { 0 };
     LabelMap mask = { 0 };
+    LabelMap intensityMask = { 0 };
 
     // Load the original photograph.
     if (!loadImageJPEG(DATA_DIR
-        "samples/ISS062-E-98263.jpg",
+        "samples/ISS067_20220817_192407_aurora_print.jpg",
         &image))
     {
         printf("Failed to load aurora photograph!\n");
@@ -230,6 +231,14 @@ int main(void)
 
     saveImagePPM(DATA_DIR"results/aurora_blurred.ppm", &blurredImage);
     
+    if (!intensityThreshold(&image, &intensityMask, 175))
+    {   
+        printf("Failed to create intensity mask!\n");
+        return 1;
+    }
+
+    saveLabelPGM(DATA_DIR "results/aurora_intensity.pgm", &intensityMask);
+
     // Detect green aurora pixels.
     if (!auroraCreateMask(
         &blurredImage,
@@ -259,6 +268,7 @@ int main(void)
     
     // Release memory.
     label_map_free(&mask);
+    label_map_free(&intensityMask);
     image_rgb8_free(&image);
 
     return 0;
