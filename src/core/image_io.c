@@ -120,7 +120,7 @@ int saveLabelPGM(const char* _filename, const LabelMap* _map)
     if(file == NULL)
         return 0;
     
-    if(fprintf(file, "p5\n%zu %zu \n255\n", _map->width, _map->height) < 0)
+    if(fprintf(file, "P5\n%zu %zu \n65535\n", _map->width, _map->height) < 0)
     {
         fclose(file);
         return 0;
@@ -128,8 +128,24 @@ int saveLabelPGM(const char* _filename, const LabelMap* _map)
 
     size_t pixelCount = _map->width * _map->height;
 
-    int success = fwrite(_map->pixels, 1, pixelCount, file) == pixelCount;
+    int success = 1;
     
+    for(size_t i = 0; i < pixelCount; i++)
+    {
+        uint16_t value = _map->pixels[i];
+
+        unsigned char bytes[2];
+
+        bytes[0] = (unsigned char)(value >> 8);
+        bytes[1] = (unsigned char)(value & 0xFF);
+
+        if(fwrite(bytes, 1, 2, file) != 2)
+        {
+        success = 0;
+        break;
+        }   
+    }
+
     if (fclose(file) != 0)
         success = 0;
     

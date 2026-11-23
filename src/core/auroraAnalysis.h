@@ -3,6 +3,6 @@
 
 #include "images.h"
 
-int auroraCreateMask(const ImageRGB8* _source, LabelMap* _mask, float _minHue, float _minSaturation, float _minValute);
+int auroraCreateMask(const ImageRGB8* _source, LabelMap* _mask, float _minHue, float _maxHue, float _minSaturation, float _minValue);
 
 #endif

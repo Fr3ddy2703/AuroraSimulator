@@ -16,6 +16,7 @@ src/core/image_io.c
 src/core/images.c
 src/core/random.c
 src/core/auroraAnalysis.c
+src/core/imageFilters.c
 
 )
 
@@ -25,6 +26,7 @@ src/core/images.h
 src/core/random.h
 src/core/simulation.h
 src/core/auroraAnalysis.h
+src/core/imageFilters.h
 
 
 )
@@ -33,6 +35,7 @@ src/core/auroraAnalysis.h
 add_executable(AuroraSimulator
     ${SOURCES}
     ${HEADERS}
+   
     
 )
 

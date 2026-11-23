@@ -26,7 +26,7 @@ typedef struct
 	size_t width;
 	size_t height;
 
-	uint8_t* pixels;
+	uint16_t* pixels;
 } LabelMap;
 
 typedef struct 

@@ -56,6 +56,24 @@ int auroraCreateMask(const ImageRGB8* _source, LabelMap* _mask, float _minhue, f
     if(!label_map_create(_mask, _source->width, _source->height))
         return 0;
 
-    size_t pixelCount;
-    
+    size_t pixelCount = _source->width * _source->height;
+
+    for (size_t i = 0; i < pixelCount; i++)
+    {
+        size_t index = i * 3;
+
+        float h, s, v;
+
+        RGBToHSV(_source->pixels[index], _source->pixels[index + 1], _source->pixels[index + 2], &h, &s, &v);
+
+        int isAurora = 
+        h >= _minhue && 
+        h <= _maxhue &&
+        s >= _minSaturation &&
+        v >= _minValue;
+
+        _mask->pixels[i] = isAurora ? 65535 : 0;
+    }
+
+    return 1;
 }

@@ -1,0 +1,11 @@
+================================================================================
+Linker Errors
+Generated: 2026-11-18T13:38:18.510Z
+Total Errors: 2
+================================================================================
+
+[LNK2019] (MSVC)
+unresolved external symbol gaussianBlur referenced in function main [C:\Skole\Master\Thesis\AuroraSimulator\build\AuroraSimulator.vcxproj]
+
+[LNK1120] (MSVC)
+1 unresolved externals [C:\Skole\Master\Thesis\AuroraSimulator\build\AuroraSimulator.vcxproj]

@@ -381,11 +381,13 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClCompile Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\images.c" />
     <ClCompile Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\random.c" />
     <ClCompile Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\auroraAnalysis.c" />
+    <ClCompile Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\imageFilters.c" />
     <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\image_io.h" />
     <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\images.h" />
     <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\random.h" />
     <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\simulation.h" />
     <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\auroraAnalysis.h" />
+    <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\imageFilters.h" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>

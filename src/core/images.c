@@ -111,10 +111,10 @@ int label_map_create(LabelMap* _map, size_t _width, size_t _height)
 
 	size_t bytes;
 
-	if(!calculate_Size(_width, _height, 1, sizeof(uint8_t), &bytes))
+	if(!calculate_Size(_width, _height, 1, sizeof(uint16_t), &bytes))
 		return 0;
 
-	_map->pixels = (uint8_t*)calloc(1, bytes);
+	_map->pixels = (uint16_t*)calloc(1, bytes);
 
 	if(_map->pixels == NULL)
 		return 0;

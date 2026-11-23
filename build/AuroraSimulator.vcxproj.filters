@@ -16,6 +16,9 @@
     <ClCompile Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\auroraAnalysis.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\imageFilters.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\image_io.h">
@@ -31,6 +34,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\auroraAnalysis.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Skole\Master\Thesis\AuroraSimulator\src\core\imageFilters.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
