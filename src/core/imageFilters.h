@@ -9,4 +9,6 @@ int erodeMask(const LabelMap* _source, LabelMap* _destination);
 
 int dilationMask(const LabelMap* _source, LabelMap* _destination);
 
+int morphMask(const LabelMap* _source, LabelMap* _destination);
+
 #endif

@@ -98,12 +98,103 @@ int erodeMask(const LabelMap*_source, LabelMap* _destination)
                 }
             }
             
-            // size_t destinationIndex = y * _destination->width + x;
+            
+            size_t destinationIndex = y * _destination->width + x;
 
-            // _destination->pixels[destinationIndex] = (uint16_t)keepPixel ? 655535 : 0;
+            if (keepPixel)
+            {
+                _destination->pixels[destinationIndex] = UINT16_MAX;
+            }
+            else
+            {
+                _destination->pixels[destinationIndex] = 0;
+            }
+            
         }
         
     }
     
+    return 1;
+}
+
+int dilationMask(const LabelMap* _source, LabelMap* _destination)
+{
+    if (_source == NULL || _destination == NULL ||
+        _source->pixels == NULL || _source->width == 0 || _source->height == 0)
+        return 0;
+
+    if(_destination->pixels != NULL || _source == _destination)
+        return 0;
+    
+    if(!label_map_create(_destination, _source->width, _source->height))
+        return 0;
+    
+    for(size_t y = 0; y < _source->height; y++)
+    {
+        for (size_t x = 0; x < _source->width; x++)
+        {
+            int foundWhitePixel = 0;
+
+            for (int ky = -1; ky <= 1; ky++)
+            {
+                for(int kx = -1; kx <= 1; kx++)
+                {
+                    int nx = (int)x + kx;
+                    int ny = (int)y + ky;
+
+                    if (nx < 0 || ny < 0 || nx >= (int)_source->width || 
+                        ny >= (int)_source->height)
+                        continue;
+                    
+                    size_t index = (size_t)ny * _source->width + (size_t)nx;
+
+                    if(_source->pixels[index] != 0)
+                    {
+                        foundWhitePixel = 1;
+                        break;
+                    }
+                }
+
+                if(foundWhitePixel)
+                    break;
+            }
+
+            size_t destinationIndex = y * _destination->width + x;
+
+            if(foundWhitePixel)
+                _destination->pixels[destinationIndex] = UINT16_MAX;
+            else
+                _destination->pixels[destinationIndex] = 0;
+            
+        }
+        
+    }
+
+    return 1;
+    
+}
+
+int morphMask(const LabelMap* _source, LabelMap* _destination)
+{
+    if(_source == NULL || _destination == NULL || _source->pixels == NULL ||
+        _source->width == 0 || _source->height == 0)
+        return 0;
+
+    if(_destination->pixels != NULL || _source == _destination)
+        return 0;
+
+    LabelMap erodedMask = { 0 };
+
+    if(!erodeMask(_source, &erodedMask))
+        return 0;
+
+    if(!dilationMask(&erodedMask, _destination))
+    {
+        label_map_free(&erodedMask);
+        return 0;
+    } 
+
+    label_map_free(&erodedMask);
+
     return 1;
 }
