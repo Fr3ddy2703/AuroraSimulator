@@ -11,4 +11,6 @@ int dilationMask(const LabelMap* _source, LabelMap* _destination);
 
 int morphMask(const LabelMap* _source, LabelMap* _destination);
 
+int intensityGrayscale(const ImageRGB8* _source, LabelMap* _mask, uint8_t _threshold);
+
 #endif

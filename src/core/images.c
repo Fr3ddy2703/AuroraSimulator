@@ -2,6 +2,8 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+/* Calculates the size of the sample image */
+
 static int calculate_Size(size_t _width, size_t _height, size_t _channels, 
 	size_t _bytesPrCh, size_t* _result)
 {
@@ -50,6 +52,8 @@ int image_rgbf_create(ImageRGBF* _image, size_t _width, size_t _height)
 
 	return 1;
 }
+
+/* Frees memory */
 
 void image_rgbf_free(ImageRGBF* _image)
 {

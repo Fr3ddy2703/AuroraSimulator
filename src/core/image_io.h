@@ -4,6 +4,8 @@
 
 #include "images.h"
 
+/* Image loading and saving to PGM or PPM */
+
 int loadImagePNG(const char* _filename, ImageRGB8* _image);
 int loadImageJPEG(const char* _filename, ImageRGB8* _image);
 

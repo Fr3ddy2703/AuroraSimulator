@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <math.h>
 
+
+/* Conversion from RGB to HSV */
 static void RGBToHSV(uint8_t _r, uint8_t _g, uint8_t _b, float* _h, float* _s, float* _v)
 {
     float r = (float)_r / 255.0f;
@@ -40,6 +42,8 @@ static void RGBToHSV(uint8_t _r, uint8_t _g, uint8_t _b, float* _h, float* _s, f
     
 }
 
+/* Creating the mask of the aurora */
+
 int auroraCreateMask(const ImageRGB8* _source, LabelMap* _mask, float _minhue, float _maxhue, float _minSaturation, float _minValue)
 {
     if (_source == NULL || _mask == NULL || _source->pixels == NULL || _source->width == 0 
@@ -66,12 +70,6 @@ int auroraCreateMask(const ImageRGB8* _source, LabelMap* _mask, float _minhue, f
 
         RGBToHSV(_source->pixels[index], _source->pixels[index + 1], _source->pixels[index + 2], &h, &s, &v);
 
-        // int isAurora = 
-        // h >= _minhue && 
-        // h <= _maxhue &&
-        // s >= _minSaturation &&
-        // v >= _minValue;
-
         float r = _source->pixels[index];
         float g = _source->pixels[index + 1];
         float b = _source->pixels[index + 2];
@@ -90,6 +88,8 @@ int auroraCreateMask(const ImageRGB8* _source, LabelMap* _mask, float _minhue, f
 
     return 1;
 }
+
+/* Function for setting up the intensity threshold for the aurora mask */
 
 int intensityThreshold(const ImageRGB8* _source, LabelMap* _mask, uint8_t _threshold)
 {

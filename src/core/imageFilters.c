@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+/* Adds Gaussian Blur*/
 int gaussianBlur(const ImageRGB8* _source, ImageRGB8* _destination)
 {
     if (_source == NULL || _destination == NULL || _source->pixels == NULL 
@@ -58,6 +59,7 @@ int gaussianBlur(const ImageRGB8* _source, ImageRGB8* _destination)
     return 1;
 }
 
+/* Erosion for timage filtering */
 int erodeMask(const LabelMap*_source, LabelMap* _destination)
 {
     if (_source == NULL || _destination == NULL ||
@@ -117,6 +119,8 @@ int erodeMask(const LabelMap*_source, LabelMap* _destination)
     return 1;
 }
 
+/* Dilation for image filtering */
+
 int dilationMask(const LabelMap* _source, LabelMap* _destination)
 {
     if (_source == NULL || _destination == NULL ||
@@ -174,6 +178,8 @@ int dilationMask(const LabelMap* _source, LabelMap* _destination)
     
 }
 
+
+/* Combines the erosion and dilation filters */
 int morphMask(const LabelMap* _source, LabelMap* _destination)
 {
     if(_source == NULL || _destination == NULL || _source->pixels == NULL ||
@@ -195,6 +201,39 @@ int morphMask(const LabelMap* _source, LabelMap* _destination)
     } 
 
     label_map_free(&erodedMask);
+
+    return 1;
+}
+
+int intensityGrayscale(const ImageRGB8* _source, LabelMap* _mask, uint8_t _threshold)
+{
+    if(_source == NULL || _mask == NULL || _source->pixels == NULL || 
+        _source->width == 0 || _source->height == 0)
+        return 0;
+
+    if(_mask->pixels != NULL)
+        return 0;
+    
+    if(_mask->pixels != NULL)
+        return 0;
+
+    size_t pixelCount = _source->width * _source->height;
+
+    for (size_t i = 0; i < pixelCount; i++)
+    {
+        size_t index = i * 3;
+
+        uint8_t green = _source->pixels[index + 1];
+
+        if(green < _threshold)
+        {
+            _mask->pixels[i] = 0;
+        }
+        else
+        {
+            _mask->pixels[i] = (uint16_t)(green * 257u);
+        }
+    }
 
     return 1;
 }

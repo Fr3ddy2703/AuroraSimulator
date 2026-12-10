@@ -17,6 +17,7 @@ src/core/images.c
 src/core/random.c
 src/core/auroraAnalysis.c
 src/core/imageFilters.c
+src/core/auroraFeatures.c
 
 )
 
@@ -24,9 +25,9 @@ set(HEADERS
 src/core/image_io.h
 src/core/images.h
 src/core/random.h
-src/core/simulation.h
 src/core/auroraAnalysis.h
 src/core/imageFilters.h
+src/core/auroraFeatures.h
 
 
 )

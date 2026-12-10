@@ -2,7 +2,7 @@
 #define RANDOM_H
 
 #include <stdint.h>
-
+ /* Not in use atp */
 typedef struct
 {
     uint64_t state;
